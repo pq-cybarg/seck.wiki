@@ -57,4 +57,9 @@ All 17 implementation plans complete: `v0.1.0-plan01` … `v2.0.0-plan17`. See t
 
 ## License
 
-AGPL-3.0-or-later. Vulnerabilities to <resistant@tuta.com> with subject `seck security: …`.
+Mixed by design — see [[FAQ#license]].
+
+- **BSD-3-Clause** — 25 library crates (typestate, sandbox backends, PQ crypto, audit log, pair, host-net, trace-check, release tooling, etc.). Reusable by any other security project.
+- **AGPL-3.0-or-later** — 4 user-facing application crates (`seck-cli`, `seck-reader`, `seck-reader-priv`, `seck-pipeline`). Hosting seck as a SaaS requires sharing your changes.
+
+Vulnerabilities to <resistant@tuta.com> with subject `seck security: …`.

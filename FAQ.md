@@ -73,3 +73,24 @@ It's "scan" with the spelling rearranged so it doesn't collide with a hundred ot
 ### Who maintains this?
 
 The repository is at https://github.com/pq-cybarg/seck. Issues and PRs welcome. Security to <resistant@tuta.com>.
+
+### License
+
+Mixed by design.
+
+- **BSD-3-Clause** — 25 library crates: typestate (`seck-taint`, `seck-fd`), sandbox backends (`seck-sandbox`, `seck-host-unsafe`), PQ crypto (`seck-crypto`, `seck-mem-hard`), hash-chained audit log (`seck-audit`), mobile pairing (`seck-pair`), quarantined downloader (`seck-host-net`), runtime trace audit (`seck-trace-check`), release tooling (`seck-release-sign`, `seck-verify-release`), and the rest of the supporting infrastructure including the host orchestrator, backend dispatcher, and MCP/Web/TUI/portal frontends.
+- **AGPL-3.0-or-later** — 4 user-facing application crates: `seck-cli` (the binary), `seck-reader` and `seck-reader-priv` (the sandboxed reader processes), `seck-pipeline` (the three-pass analyst/auditor/judge orchestrator).
+
+Why mixed? The building blocks are useful to other security projects — locking them behind AGPL would have prevented adoption. The user-facing application is the surface where SaaS-prevention actually applies: someone hosting seck must share their changes; someone building a different security tool using `seck-crypto` or `seck-sandbox` does not.
+
+Per-crate license is declared in each crate's `Cargo.toml`. `cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | "\(.license) \(.name)"' | sort` enumerates them.
+
+The Lean proof under `proof/` is intended for academic citation under CC-BY-4.0; the proof is a mathematical artifact, not a software artifact in the conventional sense.
+
+### Can I use seck-crypto / seck-sandbox / seck-audit in my own project?
+
+Yes. They're BSD-3-Clause. Add them as path or git dependencies. No copyleft viral effect on your project.
+
+### Can I host seck as a SaaS without sharing my changes?
+
+No. The user-facing application crates (`seck-cli`, `seck-reader`, `seck-reader-priv`, `seck-pipeline`) are AGPL-3.0-or-later. Hosting users get the source of any modifications. Either share your changes or talk to <resistant@tuta.com> about a commercial license.

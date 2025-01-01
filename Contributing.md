@@ -92,4 +92,11 @@ Email <resistant@tuta.com> with subject `seck security: …`. Don't open a GitHu
 
 ## License
 
-AGPL-3.0-or-later.
+Mixed:
+
+- **BSD-3-Clause** is the workspace default — applies to 25 library crates (typestate, sandbox, crypto, audit, pair, etc.).
+- **AGPL-3.0-or-later** overrides for the 4 user-facing application crates (`seck-cli`, `seck-reader`, `seck-reader-priv`, `seck-pipeline`).
+
+By contributing you agree your changes are released under the license of the crate you're modifying. PRs that touch a permissive crate stay permissive; PRs that touch an AGPL crate stay AGPL. If a PR introduces a new crate, default it to BSD-3-Clause unless it's clearly part of the user-facing pipeline.
+
+See `LICENSE-BSD-3-CLAUSE` and `LICENSE-AGPL` at the repo root, and the per-crate `Cargo.toml` `license = ...` field for the authoritative answer.
